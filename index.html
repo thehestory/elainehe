@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elaine He — Design Engineer &amp; Product Designer</title>
+<meta name="description" content="Elaine He — design engineer and product design lead. Motion, interaction, reusable components and accessible, responsive UI, designed and shipped.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, numerate, a trader's designer — blunt shapes, exact numbers.
+   IDEA: her own BIO.DMG window grown into a desktop: windows, ticker tape, trading-pair cards.
+   PICTURE: the POSITIONS.DMG window in the hero — roles listed like positions, each with its result.
+   COLOUR and TYPE: white / black / SONEX cyan #40F3FF; night = SONEX navy. Space Grotesk + Space Mono, from her bio card.
+   LAYOUT: hard 2px rules and offset shadows, 2-col work grid, case studies as hash views. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#05081a);--ink:light-dark(#000,#f2f6ff);--panel:light-dark(#eef4f5,#0e1330);
+  --line:var(--ink);--acc:#40f3ff;--acc-ink:#000;--up:light-dark(#0a8f55,#2fd38a);--down:#e5383b;--mute:light-dark(#555,#a3a3a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.mono{font-family:"Space Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.up{color:var(--up)}.down{color:var(--down)}
+
+/* top bar */
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:20px;text-decoration:none;letter-spacing:-.01em}
+.top nav{display:flex;gap:6px;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border:2px solid transparent}
+.top nav a:hover{border-color:var(--line)}
+.theme{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:3px 3px 0 var(--line);margin-left:6px}
+.theme:hover{background:var(--acc);color:#000}.theme:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.theme .sun{display:none}.is-dark .theme .sun{display:block}.is-dark .theme .moon{display:none}
+.top nav{align-items:center}
+.top nav a.cv{background:var(--acc);color:var(--acc-ink);border-color:var(--line);box-shadow:3px 3px 0 var(--line)}
+
+/* hero */
+.hero{padding:clamp(48px,6vw,88px) 0 clamp(40px,5vw,64px)}
+.nameline{display:flex;align-items:center;gap:clamp(16px,2vw,28px);flex-wrap:wrap}
+h1.name{margin:0;font-weight:700;font-size:clamp(52px,7.5vw,112px);line-height:.92;letter-spacing:-.04em}
+.ava{width:64px;height:64px;object-fit:cover;border:2px solid var(--line);box-shadow:4px 4px 0 var(--line);background:var(--acc)}
+.nameline .ava{width:clamp(60px,6.6vw,100px);height:clamp(60px,6.6vw,100px);box-shadow:6px 6px 0 var(--line)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(24px,5vw,80px);margin-top:clamp(28px,3.4vw,48px)}
+.role{margin:0;font-size:20px;font-weight:700;line-height:1.35}
+.role .mono{display:block;margin-top:10px;font-size:14px;font-weight:400;line-height:1.7;color:var(--mute)}
+.intro{margin:0;max-width:60ch;font-size:clamp(17px,1.4vw,20px);line-height:1.75}
+.hl{background:var(--acc);color:var(--acc-ink);padding:.05em .25em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.kw{cursor:help;border-bottom:2px dashed var(--acc-ink);outline-offset:2px}
+.kw:hover,.kw:focus-visible,.kw[aria-expanded=true]{background:#000;color:var(--acc);border-bottom-color:var(--acc)}
+.tip{position:absolute;z-index:40;width:min(340px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:2px solid var(--line);box-shadow:6px 6px 0 var(--line);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .15s ease,transform .15s ease}
+.tip.on{opacity:1;transform:none;pointer-events:auto}
+.tip .th{display:flex;align-items:center;gap:6px;padding:7px 10px;background:#000;color:#fff;font-size:12px}
+.tip .th i{width:10px;height:10px;border:1.5px solid #fff;border-radius:50%}
+.tip .th span{margin-left:auto}
+.tip .tb{padding:14px 14px 16px}
+.tip svg{display:block;width:100%;height:auto;margin:2px 0 12px;color:var(--ink)}
+.tip h4{margin:0 0 6px;font-size:17px;line-height:1.25}
+.tip p{margin:0;font-size:14px;line-height:1.5;color:var(--mute)}
+.tip a{display:inline-block;margin-top:10px;font-size:13px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.tip{transition:none}}
+.logos{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin:28px 0 0;padding:0;font-weight:700;font-size:17px}
+.logos li::before{content:"";display:inline-block;width:10px;height:10px;background:var(--acc);border:2px solid var(--line);margin-right:8px;vertical-align:1px}
+/* ticker */
+.tape{border-block:2px solid var(--line);background:var(--ink);color:var(--bg);overflow:hidden}
+.tape-in{display:flex;width:max-content;animation:tape 38s linear infinite}
+.tape:hover .tape-in{animation-play-state:paused}
+.tape span{text-transform:uppercase;font-weight:700;letter-spacing:.02em;padding:12px 0 12px 22px;border-right:0!important;white-space:nowrap;font-size:15px;border-right:1px solid color-mix(in srgb,var(--bg) 30%,transparent)}
+.tape .dot{color:var(--acc);margin-left:22px;font-weight:700}
+@keyframes tape{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tape-in{animation:none;flex-wrap:wrap;width:auto}}
+
+/* sections */
+section.band{padding:clamp(44px,6vw,88px) 0}
+#work.band{padding-top:clamp(28px,3vw,40px)}
+h2.sec{margin:0 0 8px;font-weight:700;font-size:clamp(32px,4.4vw,52px);line-height:1.02;letter-spacing:-.02em}
+.lede{margin:0 0 32px;color:var(--mute);max-width:60ch}
+
+/* work rows (one case per row, alternating) */
+#work.band{padding-bottom:0}
+.cases{border-top:2px solid var(--line)}
+.case{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border-bottom:2px solid var(--line);text-decoration:none;color:inherit;min-height:clamp(320px,36vw,520px)}
+.case .vis{position:relative;overflow:hidden;background:var(--panel);border-right:2px solid var(--line)}
+.case:nth-child(even) .vis{order:2;border-right:0;border-left:2px solid var(--line)}
+.case .vis img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.case:hover .vis img{transform:scale(1.03)}
+.case .big{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:16px;background:var(--acc);color:#000;background-image:linear-gradient(#0002 1px,transparent 1px),linear-gradient(90deg,#0002 1px,transparent 1px);background-size:40px 40px}
+.case .big strong{display:block;font-size:clamp(56px,7vw,110px);line-height:1;font-weight:700}
+.case .big .up{color:#000}
+.case .big small{display:block;margin-top:10px;font-size:16px;color:#000}
+.info{display:flex;flex-direction:column;gap:18px;padding:clamp(24px,3.4vw,52px)}
+.meta2{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.pill{font-size:13px;border:2px solid var(--line);border-radius:99px;padding:3px 12px}
+.tg{font-size:12px;color:var(--mute);text-transform:uppercase}
+.info h3{margin:0;font-weight:700;font-size:clamp(30px,3.6vw,54px);line-height:.98;letter-spacing:-.03em;text-transform:uppercase;text-decoration-line:none;text-decoration-thickness:.08em}
+.case:hover .info h3,.case:focus-visible .info h3{font-style:italic;text-decoration-line:line-through}
+.info p{margin:0;color:var(--mute);max-width:42ch}
+.go{margin-top:auto;align-self:flex-start;font-size:14px;font-weight:700;padding:10px 14px;border:2px solid var(--line);box-shadow:3px 3px 0 var(--line);text-transform:uppercase}
+.case:hover .go,.case:focus-visible .go{background:var(--acc);color:#000}
+/* archive + experiments */
+.rows{border-top:2px solid var(--line)}
+.rows .th{width:120px;aspect-ratio:16/9;object-fit:cover;border:2px solid var(--line);display:block}
+.rows a,.rows div.r{display:grid;grid-template-columns:120px 7ch minmax(0,1fr) auto;align-items:center!important;gap:16px;padding:16px 4px;border-bottom:2px solid var(--line);text-decoration:none;align-items:baseline}
+.rows a:hover{background:var(--panel)}
+.rows .t{font-weight:800;font-size:19px}.rows .d{color:var(--mute);font-size:15px;text-align:right}
+.exp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.exp div{border:2px solid var(--line);box-shadow:6px 6px 0 var(--line);background:var(--bg);padding:22px;min-height:150px;display:flex;flex-direction:column;gap:8px}
+.exp svg{width:160px;height:64px;margin-bottom:10px;color:var(--ink)}
+.exp b{font-size:18px;font-weight:800;line-height:1.2}.exp span{color:var(--mute);font-size:15px}
+.exp em{margin-top:auto;font-style:normal;font-size:13px;font-weight:700}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:start}
+.win{border:2px solid var(--line);box-shadow:6px 6px 0 var(--line);margin-bottom:24px;background:var(--bg)}.winb{display:flex;gap:16px;align-items:center;padding:18px}
+.contact{border:2px solid var(--line);box-shadow:6px 6px 0 var(--line);padding:20px;background:var(--acc);color:var(--acc-ink)}
+.contact p{margin:0 0 10px}.contact a{font-weight:700}
+footer{border-top:2px solid var(--line);padding:24px 0;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* case study view */
+#case{display:none}
+body.casemode main#home{display:none}body.casemode #case{display:block}
+.back{display:inline-block;margin:28px 0 0;font-weight:700;text-decoration:none;border:2px solid var(--line);padding:8px 14px;box-shadow:3px 3px 0 var(--line)}
+.back:hover{background:var(--panel)}
+.chead{padding:28px 0 32px;border-bottom:2px solid var(--line)}
+.chead h1{margin:10px 0 0;font-weight:700;font-size:clamp(40px,7vw,88px);line-height:.95;letter-spacing:-.025em}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--line);margin-top:28px}
+.facts div{padding:12px 14px;border-right:2px solid var(--line)}.facts div:last-child{border-right:0}
+.facts dt{font-size:13px;color:var(--mute);font-weight:600}.facts dd{margin:2px 0 0;font-weight:700}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;border:2px solid var(--line);margin:32px 0 0;box-shadow:6px 6px 0 var(--line)}
+.results div{padding:18px;border-right:2px solid var(--line)}.results div:last-child{border-right:0}
+.results strong{display:block;font-size:clamp(32px,4vw,48px);line-height:1;font-weight:600}
+.results span{display:block;margin-top:6px;font-size:15px;color:var(--mute)}
+.cs{max-width:900px;padding:8px 0 40px}
+.cs p,.cs ol,.cs ul{max-width:68ch}
+.cs h2{margin:44px 0 10px;font-weight:700;font-size:clamp(24px,2.8vw,32px);line-height:1.1}
+.cs p,.cs li{max-width:68ch}.cs ol,.cs ul{padding-left:1.2em}.cs li{margin:6px 0}
+.shot{margin:28px 0 0;border:2px solid var(--line);background:var(--panel);position:relative;overflow:hidden;box-shadow:6px 6px 0 var(--line)}
+.shot img{width:100%;height:auto;display:block}
+.shot.miss{aspect-ratio:16/9}
+.shot.miss::after{content:attr(data-f);position:absolute;inset:0;display:grid;place-content:center;font:400 14px "Space Mono",monospace;color:var(--mute);padding:12px;text-align:center}
+.cs.gal{max-width:1000px}
+.note{border-left:6px solid var(--acc);padding:10px 14px;background:var(--panel);margin:20px 0 0;font-size:15px}
+.gate{max-width:520px;margin:48px 0 64px;border:2px solid var(--line);box-shadow:8px 8px 0 var(--line);padding:24px}
+.gate h2{margin:0 0 8px;font-size:24px;font-weight:700}
+.gate form{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.gate input{flex:1 1 200px;font:16px "Space Grotesk",sans-serif;padding:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.gate button,.btn{font:700 16px "Space Grotesk",sans-serif;padding:12px 18px;border:2px solid var(--line);background:var(--acc);color:var(--acc-ink);box-shadow:3px 3px 0 var(--line);cursor:pointer;min-height:48px}
+.gate button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.err{color:var(--down);font-weight:700;margin:10px 0 0;min-height:1.4em}
+.next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:2px solid var(--line);padding:24px 0 48px}
+
+@media(max-width:900px){.about{grid-template-columns:1fr}.case{grid-template-columns:1fr;min-height:0}.case .vis,.case:nth-child(even) .vis{order:0;border:0;border-bottom:2px solid var(--line);aspect-ratio:16/10}.exp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.hgrid{grid-template-columns:1fr;gap:16px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:2px solid var(--line)}
+ .results div{border-right:0;border-bottom:2px solid var(--line)}.results div:last-child{border-bottom:0}
+ .rows a,.rows div.r{grid-template-columns:96px minmax(0,1fr);gap:2px 14px}.rows .th{width:96px;grid-row:span 3}.rows .d{text-align:left}.top nav a{padding:8px}}
+@media(max-width:420px){.exp{grid-template-columns:1fr}}
+@media(max-width:640px){.top .wrap{flex-wrap:nowrap}.top nav{flex-wrap:nowrap;gap:2px}.top nav .hide-s{display:none}.top nav a{padding:8px 8px;font-size:14px}.theme{width:38px;height:38px;margin-left:4px}.brand{font-size:17px;white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){.card,.card .over{transition:none}}
+
+/* logo hover, from the original portfolio: uppercase; italic + strike-through on hover */
+.brand,h1.name{text-transform:uppercase}
+.brand .bt,h1.name{text-decoration-line:none;text-decoration-thickness:.08em;text-decoration-color:currentColor;transition:none}
+.brand:hover .bt,.brand:focus-visible .bt,h1.name:hover{font-style:italic;text-decoration-line:line-through}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#" data-home><span class="bt">Elaine He</span></a>
+  <nav aria-label="Main">
+    <a href="#work" data-sec="work">Work</a>
+    <a class="hide-s" href="#experiments" data-sec="experiments">AI experiments</a>
+    <a href="#about" data-sec="about">About</a>
+    <a class="cv" href="resume.pdf">Resume</a>
+    <button class="theme" id="tgl" type="button" aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+  </nav>
+</div></header>
+
+<main id="home">
+  <section class="hero"><div class="wrap">
+    <div class="nameline"><h1 class="name">Elaine He</h1><img class="ava" src="images/avatar.jpg" alt="Elaine's Memoji avatar" width="64" height="64"></div>
+    <div class="hgrid">
+      <p class="role">Design Engineer<br>&amp; Product Design Lead<br><span class="mono">Design + code · AI workflows<br>Bangkok · remote · she/her</span></p>
+      <div>
+        <p class="intro"><span class="hl kw" tabindex="0" role="button" aria-expanded="false" aria-controls="tip" data-tip="build">I design and build.</span> 8+ years in product design, now leading design at Gate.com. I care about <span class="hl kw" tabindex="0" role="button" aria-expanded="false" aria-controls="tip" data-tip="motion">motion and interaction</span>, <span class="hl kw" tabindex="0" role="button" aria-expanded="false" aria-controls="tip" data-tip="components">reusable components</span>, speed and accessibility, and I prototype in code with AI as my pair. Every flow I ship is <span class="hl kw" tabindex="0" role="button" aria-expanded="false" aria-controls="tip" data-tip="ab">measured with A/B tests</span>.</p>
+        <ul class="logos" aria-label="Companies"><li>Gate.com</li><li>Bitget</li><li>SONEX</li><li>Pratt Institute</li></ul>
+      </div>
+    </div>
+  </div></section>
+
+  <div class="tape" aria-label="Results"><div class="tape-in mono" id="tape"></div></div>
+
+  <section class="band" id="work"><div class="wrap">
+    <h2 class="sec">Selected work</h2>
+    <p class="lede">Locked case studies open with the password from my application.</p>
+  </div>
+  <div class="cases" id="cards"></div>
+  </section>
+
+  <section class="band"><div class="wrap">
+    <h2 class="sec" style="font-size:clamp(26px,3vw,36px)">Archive</h2>
+    <div class="rows" id="archive"></div>
+  </div></section>
+
+  <section class="band" id="experiments" style="background:var(--panel);border-block:2px solid var(--line)"><div class="wrap">
+    <h2 class="sec">AI experiments</h2>
+    <p class="lede">Tools I build with AI to make my own design work faster.</p>
+    <div class="exp" id="exp"></div>
+  </div></section>
+
+  <section class="band" id="about"><div class="wrap about">
+    <div>
+      <h2 class="sec">About</h2>
+      <p>I started as an artist and art director in New York — an MFA in Digital Arts from Pratt, then campaigns for Anker and New York Fashion Week. Since 2020 I have led product design for SaaS, then crypto: Bitget's global rebrand and copy trading, SONEX's DeFi products, and now Gate.com's international platform.</p>
+      <p>I like problems where trust, regulation and conversion pull in different directions — and I measure whether the design actually moved the number.</p>
+    </div>
+    <div>
+    <div class="win"><div class="bar"><i></i><i></i><i></i><span class="t mono">BIO.DMG</span><span class="mono">she/her</span></div><div class="winb"><img class="ava" src="images/avatar.jpg" alt="" width="64" height="64"><div><strong style="font-size:22px">Elaine He</strong><br><span class="mono" style="font-size:14px">English · Mandarin · New York → Shanghai → Bangkok</span></div></div></div>
+    <div class="contact">
+      <p><strong>Open to Product Design Lead roles</strong><br>Remote or relocation.</p>
+      <p>Email: <a href="mailto:elaine.hejiayi@gmail.com">elaine.hejiayi@gmail.com</a></p>
+      <p>Telegram: @thehestory</p>
+      <p style="margin:0"><a href="https://www.linkedin.com/in/elaine-hejiayi/">LinkedIn</a> · <a href="https://medium.com/@elaine_he">Medium</a></p>
+    </div>
+    </div>
+  </div></section>
+</main>
+
+<div class="tip" id="tip" role="tooltip"></div>
+<div id="case"><div class="wrap" id="caseIn"></div></div>
+
+<footer><div class="wrap"><span>© 2026 Elaine He</span><span>Designed and built by Elaine He</span></div></footer>
+
+<script>
+{
+/* ======== CONTENT — edit text here ======== */
+const PASS_HASH = "709e41233229c06bf3abe0a617c1e08c71ca72261d638f895cf59f6eb1119b45"; // sha256 of the case-study password
+
+const LEDGER = [
+  ["Gate.com","Global Design Lead","2025 – now","8+ sites"],
+  ["SONEX Labs","Lead Designer · DeFi","2024 – 25","Mainnet"],
+  ["Bitget","Design Lead · team of 22","2022 – 23","+12.5%"],
+  ["ENC.Co · Cloudansys","Senior / Lead · SaaS","2020 – 22","Design systems"],
+  ["New York","Art direction · Pratt MFA","2014 – 19","Anker · NYFW"]
+];
+const TAPE = [["KYC completion","▲2.6%"],["First deposit","▲2.9%"],["First trade","▲4.5%"],["Update prompt CTR","▲13%"],["Copy trading entry","23% of clicks"],["Copy trading traffic","▲12.5%"],["Global sites","8+"],["Designers led","22"]];
+
+const CASES = [
+ {id:"gate-onboarding",pair:"GATE / ONBOARDING",title:"Rebuilding the new-user journey",years:"2025 – 2026",locked:true,
+  tags:["Growth","A/B testing","iOS · Android · Web"],big:["▲4.5%","first trades in A/B test"],
+  over:"New task cards lifted KYC completion 2.6% and first trades 4.5% in an A/B test.",
+  facts:[["Role","Global Design Lead"],["Team","PM, growth, engineering"],["Timeline","2025 – 2026"],["Platforms","iOS, Android, Web"]],
+  results:[["▲2.6%","KYC completion"],["▲2.9%","First deposit"],["▲4.5%","First trade"],["▲13%","Update prompt CTR"]],
+  body:`<h2>Problem</h2><p>New users signed up but stalled before KYC, first deposit and first trade. Every step needed its own nudge, and incentives were not reaching the right users.</p>
+<h2>My role</h2><p>Led the end-to-end review of the onboarding flow and the redesign of the new-user task cards, retention popup and update prompt, working with growth PMs on A/B tests.</p>
+<h2>Key decisions</h2><ol><li><strong>Task cards tied to rewards.</strong> Rewarded steps led the card; "Deposit now" CTR rose from 24.6% to 32.2%.</li><li><strong>Reading the full funnel, not the click.</strong> A $20 BTC coupon card drew 29% CTR but cut 7-day trading 8.6%. I traced the drop-off to its leverage rules and proposed simpler terms.</li><li><strong>A clearer update prompt</strong> lifted CTR from 53.5% to 60.5%.</li></ol>
+<figure class="shot" data-f="images/gate-onboarding-01.jpg"><img src="images/gate-onboarding-01.jpg" alt="New-user task cards, before and after"></figure>
+<h2>What I'd do next</h2><p>Personalise the first-week journey by deposit intent, and test rewards on the steps where unrewarded cards lost clicks.</p>`},
+ {id:"kyc-lite",pair:"GATE / KYC-LITE",title:"A lighter first step into a regulated market",years:"2026",locked:true,
+  tags:["US regulated","0 → 1","Cross-platform"],big:["3 tiers","Lite · Standard · Pro"],
+  over:"Added a document-free KYC tier for the US market, ahead of Standard and Pro.",
+  facts:[["Role","Lead Designer"],["Team","PM, compliance, engineering"],["Timeline","2026"],["Platforms","iOS, Android, Web, H5"]],
+  results:[["3","Verification tiers"],["4","Platforms shipped"]],
+  body:`<h2>Problem</h2><p>US users had to upload documents and a selfie before they could do anything. Compliance needed the checks; growth needed a faster first step.</p>
+<h2>My role</h2><p>Designed the new tier structure and every state of the flow across App, Web and H5, from consent to results and migration of existing users.</p>
+<h2>Key decisions</h2><ol><li><strong>Show only the next task.</strong> The KYC page shows the current level to complete; finished and distant levels are folded away.</li><li><strong>Three honest result states</strong> — approved, unsuccessful, under review — each with one clear next step.</li><li><strong>Pre-filled, locked where it matters.</strong> Verified data carries forward; only editable fields ask for input.</li></ol>
+<figure class="shot" data-f="images/kyc-lite-01.jpg"><img src="images/kyc-lite-01.jpg" alt="KYC tier page and result states"></figure>
+<h2>What I'd do next</h2><p>Measure Lite-to-Standard upgrade rates and test when to ask for the upgrade.</p>`},
+ {id:"copy-trading",pair:"BITGET / COPY TRADING",title:"Copy trading UX redesign",years:"2022 – 2023",locked:false,img:"images/cover-copy-trading-ux.jpg",
+  tags:["Trading UX","Research","Social-Fi"],over:"New entry point drove 23% of clicks and +12.5% traffic in month one.",
+  facts:[["Role","Lead designer"],["Duration","2 weeks"],["Release","2022"],["Company","Bitget"]],
+  results:[["23%","of clicks from the new entry"],["▲12.5%","traffic, first month"],["≈20%","of new DAU used copy trading"]],
+  body:`<p>A UX redesign and strategy for Bitget Copy Trading, to improve the experience for current and upcoming copy trading products.</p>
+<figure class="shot" data-f="images/copy-trading-ux-01.jpg"><img src="images/copy-trading-ux-01.jpg" alt="Copy trading overview"></figure>
+<h2>Define the strategy</h2><ol><li><strong>In-depth user interviews</strong> with active community users, plus internal team insights.</li><li><strong>KOL and local user feedback</strong> from users of different languages.</li><li><strong>Data analysis</strong> of existing usage to guide decisions.</li><li><strong>Competitive analysis</strong> of how others meet the same needs.</li></ol>
+<figure class="shot" data-f="images/copy-trading-ux-02.jpg"><img src="images/copy-trading-ux-02.jpg" alt="Research summary"></figure>
+<h2>Key user insights</h2><ol><li>Surface copy trading on the home page, personalised for different users.</li><li>Make gains and losses easy to check, and the landing page faster to reach.</li><li>Fewer ads and promotion stickers.</li></ol>
+<figure class="shot" data-f="images/copy-trading-ux-03.jpg"><img src="images/copy-trading-ux-03.jpg" alt="Insights"></figure>
+<h2>Design strategy</h2><ol><li>Strengthen Social-Fi connections.</li><li>Shorten the user journey with touchpoints on insight and asset pages.</li></ol>
+<figure class="shot" data-f="images/copy-trading-ux-04.jpg"><img src="images/copy-trading-ux-04.jpg" alt="Strategy"></figure>
+<h2>Design highlights</h2><figure class="shot" data-f="images/copy-trading-ux-05.jpg"><img src="images/copy-trading-ux-05.jpg" alt="Design highlights"></figure>
+<h2>Usability testing</h2><figure class="shot" data-f="images/copy-trading-ux-06.jpg"><img src="images/copy-trading-ux-06.jpg" alt="Usability testing"></figure>
+<h2>Impact</h2><p>The new entry point accounted for 23% of total clicks. In the first month, click volume to the copy trading homepage grew 12.5% (December 2023, excluding agent clicks). New users in copy trading reached about 20% of new daily active users.</p>`},
+ {id:"sonex",pair:"SONEX / DEFI & BRAND",title:"SONEX visual branding and mainnet launch",years:"2024 – 2025",locked:false,img:"images/cover-sonex.jpg",
+  tags:["DeFi","Brand","Campaign"],over:"Brand system and the mainnet launch campaign, released Jan 15, 2025.",
+  facts:[["Role","Lead designer"],["Project","sonex.so"],["Release","2024 – 2025"],["Scope","Brand, campaign, product"]],
+  results:[],
+  body:`<p>Visual branding for SONEX and the campaign for its mainnet launch. I also led the core DeFi product design — Swap, Staking and Liquidity Management — and built its design system.</p>
+<figure class="shot" data-f="images/sonex-01.jpg"><img src="images/sonex-01.jpg" alt="SONEX brand"></figure>
+<h2>Mainnet launch campaign</h2><p>Key frames from the campaign.</p>
+<figure class="shot" data-f="images/sonex-02.jpg"><img src="images/sonex-02.jpg" alt="Campaign key frames"></figure>
+<figure class="shot" data-f="images/sonex-03.jpg"><img src="images/sonex-03.jpg" alt="Campaign key frames"></figure>
+<h2>Final campaign video</h2><p>Released for the SONEX mainnet launch on Jan 15, 2025.</p>
+<p class="note">Video: add the exported file as <code>images/sonex-campaign.mp4</code> and replace this note with a video tag.</p>
+<figure class="shot" data-f="images/sonex-04.jpg"><img src="images/sonex-04.jpg" alt="SONEX visuals"></figure>`}
+];
+const ARCHIVE = [
+ {id:"spherex",cover:"images/cover-spherex.jpg",year:"2024",title:"SphereX rebranding",desc:"Brand and motion",imgs:["spherex-01","spherex-02","spherex-03","spherex-04"]},
+ {id:"bitget-rebrand",cover:"images/cover-bitget-rebranding.jpg",year:"2023",title:"Bitget global rebranding",desc:"Design system and regional templates",imgs:["bitget-rebranding-01","bitget-rebranding-02","bitget-rebranding-03","bitget-rebranding-04"]}
+];
+const EXPERIMENTS = [
+ {t:"Font Connector",d:"A custom AI connector built around my own design workflow, so the tools I use can work with fonts directly.",k:"Workflow · Connector",ic:"plug"},
+ {t:"Gate Aeonik Pro, repackaged",d:"Decoded and broke down the Aeonik Pro font files with AI, then re-tuned and repackaged them for Gate.",k:"Type · AI-assisted",ic:"glyph"}
+];
+const EXP_ICON={
+ plug:`<svg viewBox="0 0 160 64" aria-hidden="true"><rect x="2" y="8" width="52" height="48" fill="none" stroke="currentColor" stroke-width="2"/><text x="28" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="currentColor">Aa</text><path d="M54 32h40c10 0 10 0 18 0" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/><rect x="112" y="20" width="26" height="24" fill="#40f3ff" stroke="currentColor" stroke-width="2"/><path d="M138 26h14M138 38h14" stroke="currentColor" stroke-width="2"/></svg>`,
+ glyph:`<svg viewBox="0 0 160 64" aria-hidden="true"><text x="4" y="52" font-size="54" font-weight="500" fill="none" stroke="currentColor" stroke-width="1.6">Ag</text><path d="M96 52C96 20 150 20 150 46" fill="none" stroke="currentColor" stroke-width="2"/><line x1="96" y1="52" x2="96" y2="22" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/><line x1="150" y1="46" x2="150" y2="18" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/><rect x="92" y="48" width="8" height="8" fill="#40f3ff" stroke="currentColor" stroke-width="1.5"/><rect x="146" y="42" width="8" height="8" fill="#40f3ff" stroke="currentColor" stroke-width="1.5"/><circle cx="96" cy="20" r="3.5" fill="currentColor"/><circle cx="150" cy="16" r="3.5" fill="currentColor"/></svg>`
+};
+/* ======== END CONTENT ======== */
+
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sign=v=>v.startsWith("▲")?"up":"";
+const shot=(f,alt)=>`<figure class="shot" data-f="${esc(f)}"><img src="${esc(f)}" alt="${esc(alt||"")}"></figure>`;
+
+if($("#ledger"))$("#ledger").innerHTML=LEDGER.map(([c,r,y,res])=>`<li><b>${esc(c)}</b><span class="yr mono">${esc(y)}</span><span class="sub">${esc(r)}</span><span class="res mono ${sign(res)}">${esc(res)}</span></li>`).join("");
+
+const TAPE_WORDS=["Selected work","Design engineering","Motion","Components","Accessibility","Crypto","Fintech","AI workflows"];
+const tape=TAPE_WORDS.map(w=>`<span>${esc(w)}<b class="dot">•</b></span>`).join("");
+$("#tape").innerHTML=tape+tape+(tape+tape).replaceAll("<span>",'<span aria-hidden="true">');
+$("#cards").innerHTML=CASES.map(c=>`<a class="case" href="#${c.id}">
+ <div class="vis">${c.img?`<img src="${esc(c.img)}" alt="" loading="lazy">`:`<div class="big"><strong class="mono ${sign(c.big[0])}">${esc(c.big[0])}</strong><small>${esc(c.big[1])}</small></div>`}</div>
+ <div class="info">
+  <div class="meta2"><span class="pill mono">${esc(c.years)}</span><span class="mono tg">${c.tags.map(esc).join(" | ")}</span></div>
+  <h3>${esc(c.pair)}</h3>
+  <p>${esc(c.over)}</p>
+  <span class="go mono">${c.locked?"Locked · view case study":"View case study"}</span>
+ </div></a>`).join("");
+
+$("#archive").innerHTML=ARCHIVE.map(a=>`<a href="#${a.id}"><img class="th" src="${esc(a.cover)}" alt=""><span class="mono">${esc(a.year)}</span><span class="t">${esc(a.title)}</span><span class="d">${esc(a.desc)}</span></a>`).join("");
+$("#exp").innerHTML=EXPERIMENTS.map(x=>`<div>${EXP_ICON[x.ic]||""}<b>${esc(x.t)}</b><span>${esc(x.d)}</span><em class="mono">${esc(x.k)}</em></div>`).join("");
+
+let unlocked=false;try{unlocked=sessionStorage.getItem("eh-unlocked")==="1"}catch(e){}
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+
+function caseHTML(c){
+  const i=CASES.indexOf(c),nx=CASES[(i+1)%CASES.length];
+  const head=`<a class="back" href="#work">Back to work</a><div class="chead"><span class="pair mono">${esc(c.pair)}</span><h1>${esc(c.title)}</h1>
+   <dl class="facts">${c.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+   ${c.results.length&&!(c.locked&&!unlocked)?`<div class="results">${c.results.map(([v,k])=>`<div><strong class="mono ${sign(v)}">${esc(v)}</strong><span>${esc(k)}</span></div>`).join("")}</div>`:""}</div>`;
+  const foot=`<div class="next"><a class="back" style="margin:0" href="#work">All work</a><a class="back" style="margin:0" href="#${nx.id}">Next: ${esc(nx.pair)}</a></div>`;
+  if(c.locked&&!unlocked) return head+`<div class="gate"><h2>This case study is protected</h2><p>It includes internal results. Enter the password from my application, or request access at elaine.hejiayi@gmail.com.</p>
+   <form id="gf"><label for="pw" class="sr" style="position:absolute;left:-9999px">Password</label><input id="pw" type="password" autocomplete="off" placeholder="Password"><button type="submit">Unlock</button></form><p class="err" id="gerr" role="alert"></p></div>`+foot;
+  return head+`<div class="cs">${c.body}</div>`+foot;
+}
+function archiveHTML(a){
+  return `<a class="back" href="#work">Back to work</a><div class="chead"><span class="pair mono">ARCHIVE · ${esc(a.year)}</span><h1>${esc(a.title)}</h1><p class="meta">${esc(a.desc)}</p></div>
+  <div class="cs gal">${a.imgs.map(n=>shot("images/"+n+".jpg",a.title)).join("")}</div><div class="next"><a class="back" style="margin:0" href="#work">All work</a></div>`;
+}
+function markMissing(root){root.querySelectorAll(".shot img,.card .vis img").forEach(img=>{const fail=()=>{const f=img.closest(".shot");if(f){f.classList.add("miss");img.remove()}else{img.replaceWith(Object.assign(document.createElement("div"),{className:"big",innerHTML:`<small class="mono">${esc(img.getAttribute("src"))}</small>`}))}};if(img.complete&&img.naturalWidth===0)fail();else img.addEventListener("error",fail,{once:true})})}
+
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  const c=CASES.find(x=>x.id===h),a=ARCHIVE.find(x=>x.id===h);
+  if(c||a){
+    document.body.classList.add("casemode");
+    $("#caseIn").innerHTML=c?caseHTML(c):archiveHTML(a);
+    document.title=(c?c.title:a.title)+" — Elaine He";
+    markMissing($("#caseIn"));window.scrollTo(0,0);
+    const f=$("#gf");if(f){f.addEventListener("submit",async e=>{e.preventDefault();const v=$("#pw").value.trim();
+      if(v&&await sha(v)===PASS_HASH){unlocked=true;try{sessionStorage.setItem("eh-unlocked","1")}catch(e){}route()}else{$("#gerr").textContent="That password didn't match. Check the email I sent, or ask me for access."}});$("#pw").focus({preventScroll:true})}
+  }else{
+    const wasCase=document.body.classList.contains("casemode");
+    document.body.classList.remove("casemode");document.title="Elaine He — Product Designer";
+    const el=h&&document.getElementById(h);
+    if(el)requestAnimationFrame(()=>el.scrollIntoView());else if(wasCase)window.scrollTo(0,0);
+  }
+}
+document.querySelector("[data-home]").addEventListener("click",e=>{e.preventDefault();if(location.hash&&location.hash!=="#")location.hash="";else route();window.scrollTo(0,0)});
+window.addEventListener("hashchange",route);
+markMissing(document);route();
+}
+
+/* theme toggle: follows the system until the visitor picks one */
+{const root=document.documentElement,tgl=document.getElementById("tgl");
+const isDark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const sync=()=>{const d=isDark();root.classList.toggle("is-dark",d);tgl.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");tgl.title=d?"Light mode":"Dark mode";if(typeof window.__redraw==="function")window.__redraw()};
+try{const t=localStorage.getItem("eh-theme");if(t==="dark"||t==="light")root.dataset.theme=t}catch(e){}
+tgl.addEventListener("click",()=>{const n=isDark()?"light":"dark";root.dataset.theme=n;try{localStorage.setItem("eh-theme",n)}catch(e){}sync()});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",sync);
+new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:["data-theme"]});sync();}
+
+/* keyword tips: hover, focus or tap a highlighted phrase */
+{
+const ink='currentColor',acc='#40f3ff';
+const T={
+ build:{t:"BUILD.LOG",h:"This site is the proof",p:"Designed and built by me with AI as my pair: responsive, light and dark, keyboard-friendly, with SVG drawings like this one. Plus a Font Connector for my own workflow.",link:["See AI experiments","#experiments"],
+  svg:()=>`<svg viewBox="0 0 340 74" aria-hidden="true"><rect x="4" y="10" width="86" height="56" fill="none" stroke="${ink}" stroke-width="2"/><rect x="12" y="20" width="32" height="10" fill="${acc}" stroke="${ink}" stroke-width="1.5"/><path d="M12 40h66M12 50h44" stroke="${ink}" stroke-width="2"/><text x="47" y="8" text-anchor="middle" font-size="10" font-family="Space Mono" fill="${ink}">design</text>
+   <path d="M100 38h28m-6-6 6 6-6 6" fill="none" stroke="${ink}" stroke-width="2"/><text x="170" y="45" text-anchor="middle" font-size="22" font-weight="700" font-family="Space Mono" fill="${ink}">&lt;/&gt;</text><text x="170" y="8" text-anchor="middle" font-size="10" font-family="Space Mono" fill="${ink}">code</text>
+   <path d="M210 38h28m-6-6 6 6-6 6" fill="none" stroke="${ink}" stroke-width="2"/><rect x="248" y="10" width="88" height="56" fill="none" stroke="${ink}" stroke-width="2"/><path d="M248 22h88" stroke="${ink}" stroke-width="2"/><circle cx="256" cy="16" r="2" fill="${ink}"/><circle cx="263" cy="16" r="2" fill="${ink}"/><rect x="258" y="30" width="34" height="26" fill="${acc}" stroke="${ink}" stroke-width="1.5"/><text x="292" y="8" text-anchor="middle" font-size="10" font-family="Space Mono" fill="${ink}">shipped</text></svg>`},
+ motion:{t:"EASE.CURVE",h:"Motion with a purpose",p:"From the SONEX mainnet launch film to small interactions like this card easing in.",link:["See the SONEX campaign","#sonex"],
+  svg:()=>{let g='';[0,.18,.42,.7,.9,1].forEach((t,i)=>{const x=24+t*290;g+=`<circle cx="${x}" cy="62" r="6" fill="${i==5?acc:'none'}" stroke="${ink}" stroke-width="1.6" opacity="${.35+i*.13}"/>`});
+   return `<svg viewBox="0 0 340 76" aria-hidden="true"><path d="M24 48C110 48 150 6 314 6" fill="none" stroke="${ink}" stroke-width="2"/><path d="M24 48L110 48M314 6L190 6" stroke="${ink}" stroke-width="1" stroke-dasharray="3 3"/><rect x="106" y="44" width="8" height="8" fill="${acc}" stroke="${ink}"/><rect x="186" y="2" width="8" height="8" fill="${acc}" stroke="${ink}"/>${g}</svg>`}},
+ components:{t:"SYSTEM.FIG",h:"Systems that scale",p:"Built SONEX's design system from scratch, led Bitget's rebrand system for its regional teams, and worked on Gate's App V6 overhaul.",link:["See the rebrand","#bitget-rebrand"],
+  svg:()=>`<svg viewBox="0 0 340 74" aria-hidden="true"><rect x="4" y="8" width="88" height="28" fill="${acc}" stroke="${ink}" stroke-width="2"/><text x="48" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="${ink}">Button</text>
+   <rect x="104" y="12" width="44" height="22" rx="11" fill="none" stroke="${ink}" stroke-width="2"/><circle cx="137" cy="23" r="7" fill="${ink}"/>
+   <rect x="160" y="8" width="176" height="28" fill="none" stroke="${ink}" stroke-width="2"/><text x="170" y="27" font-size="11" font-family="Space Mono" fill="${ink}">Input / default</text>
+   <rect x="4" y="46" width="160" height="24" fill="none" stroke="${ink}" stroke-width="2" stroke-dasharray="4 3"/><text x="12" y="62" font-size="11" font-family="Space Mono" fill="${ink}">Card / variant</text>
+   <rect x="176" y="46" width="24" height="24" fill="none" stroke="${ink}" stroke-width="2"/><rect x="208" y="46" width="24" height="24" fill="${acc}" stroke="${ink}" stroke-width="2"/><rect x="240" y="46" width="24" height="24" fill="${ink}"/><text x="272" y="62" font-size="11" font-family="Space Mono" fill="${ink}">tokens</text></svg>`},
+ ab:{t:"AB_TEST.CSV",h:"Measured, not guessed",p:"Gate onboarding A/B tests, relative lift vs. control.",link:["See the results","#gate-onboarding"],
+  svg:()=>{const d=[["KYC",2.6],["Deposit",2.9],["Trade",4.5],["Update CTR",13]];let g='';d.forEach(([k,v],i)=>{const y=6+i*22,w=Math.max(6,v/13*170);g+=`<text x="0" y="${y+13}" font-size="11" font-weight="700" fill="${ink}">${k}</text><rect x="80" y="${y}" width="${w}" height="16" fill="${acc}" stroke="${ink}" stroke-width="1.5"/><text x="${86+w}" y="${y+13}" font-size="11" font-family="Space Mono" fill="${ink}">+${v}%</text>`});
+   return `<svg viewBox="0 0 340 96" aria-hidden="true">${g}</svg>`}}
+};
+const tip=document.getElementById("tip");let cur=null,hideT=0,shownAt=0;
+function place(el){const r=el.getBoundingClientRect(),w=tip.offsetWidth;let x=r.left+window.scrollX;x=Math.min(x,window.scrollX+document.documentElement.clientWidth-w-12);x=Math.max(x,window.scrollX+12);
+ let y=r.bottom+window.scrollY+12;if(r.bottom+tip.offsetHeight+20>window.innerHeight&&r.top>tip.offsetHeight+20)y=r.top+window.scrollY-tip.offsetHeight-12;tip.style.left=x+"px";tip.style.top=y+"px"}
+function show(el){clearTimeout(hideT);const d=T[el.dataset.tip];if(!d)return;if(cur&&cur!==el)cur.setAttribute("aria-expanded","false");cur=el;el.setAttribute("aria-expanded","true");
+ tip.innerHTML=`<div class="th mono"><i></i><i></i><i></i><span>${d.t}</span></div><div class="tb">${d.svg()}<h4>${d.h}</h4><p>${d.p}</p>${d.link?`<a href="${d.link[1]}">${d.link[0]} →</a>`:""}</div>`;
+ tip.classList.add("on");shownAt=Date.now();place(el)}
+function hide(){hideT=setTimeout(()=>{tip.classList.remove("on");if(cur)cur.setAttribute("aria-expanded","false");cur=null},120)}
+document.querySelectorAll(".kw").forEach(el=>{
+ el.addEventListener("mouseenter",()=>show(el));el.addEventListener("mouseleave",hide);
+ el.addEventListener("focus",()=>show(el));el.addEventListener("blur",hide);
+ el.addEventListener("click",e=>{e.stopPropagation();if(cur===el&&tip.classList.contains("on")){if(Date.now()-shownAt>400)hide()}else show(el)});
+ el.addEventListener("keydown",e=>{if(e.key==="Escape"){hide();el.blur()}});
+});
+tip.addEventListener("mouseenter",()=>clearTimeout(hideT));tip.addEventListener("mouseleave",hide);
+tip.addEventListener("click",e=>{if(e.target.closest("a"))hide()});
+document.addEventListener("click",e=>{if(!e.target.closest(".tip"))hide()});
+window.addEventListener("resize",()=>{if(cur&&tip.classList.contains("on"))place(cur)});
+}
+</script>
+</body>
+</html>
