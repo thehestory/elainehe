@@ -366,7 +366,7 @@ function route(){
       if(v&&await sha(v)===PASS_HASH){unlocked=true;try{sessionStorage.setItem("eh-unlocked","1")}catch(e){}route()}else{$("#gerr").textContent="That password didn't match. Check the email I sent, or ask me for access."}});$("#pw").focus({preventScroll:true})}
   }else{
     const wasCase=document.body.classList.contains("casemode");
-    document.body.classList.remove("casemode");document.title="Elaine He — Product Designer";
+    document.body.classList.remove("casemode");document.title="Elaine He — Design Engineer & Product Designer";
     const el=h&&document.getElementById(h);
     if(el)requestAnimationFrame(()=>el.scrollIntoView());else if(wasCase)window.scrollTo(0,0);
   }
